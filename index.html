@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Junkyard Shelter — Matte Gouache 3D Salvage World · Kai Kleinbard</title>
+
+    <!-- Primary Metadata & Attribution -->
+    <meta name="title" content="Junkyard Shelter — Matte Gouache 3D Salvage World">
+    <meta name="description" content="Atmospheric matte-gouache Three.js world by Kai Kleinbard set among rolling hills, forest groves, and distant villages. Forage weathered scrap, assemble shelter against shifting weather, and listen to procedural Web Audio ambience.">
+    <meta name="author" content="Kai Kleinbard">
+    <meta name="creator" content="Kai Kleinbard">
+    <meta name="publisher" content="Kai Kleinbard">
+    <meta name="copyright" content="Kai Kleinbard">
+    <meta name="keywords" content="Junkyard Shelter, Matte Gouache 3D, Three.js, Atmospheric World, Weather Simulation, Shelter Building, Procedural Audio, Kai Kleinbard">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#EAE3D2">
+    <meta name="application-name" content="Junkyard Shelter">
+    <meta name="apple-mobile-web-app-title" content="Junkyard Shelter">
+    <link rel="canonical" href="https://cre8ture.github.io/junkyard-shelter/">
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+
+    <!-- Open Graph / Social Embed Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Junkyard Shelter — Kai Kleinbard">
+    <meta property="og:title" content="Junkyard Shelter — Matte Gouache 3D Salvage World">
+    <meta property="og:description" content="Atmospheric matte-gouache Three.js world by Kai Kleinbard set among rolling hills, forest groves, and distant villages. Forage weathered scrap, assemble shelter against shifting weather, and listen to procedural Web Audio ambience.">
+    <meta property="og:url" content="https://cre8ture.github.io/junkyard-shelter/">
+    <meta property="og:image" content="https://cre8ture.github.io/junkyard-shelter/og-preview.jpg">
+    <meta property="og:image:secure_url" content="https://cre8ture.github.io/junkyard-shelter/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Junkyard Shelter — Matte gouache 3D rolling hills and scrap shelter world built with Three.js by Kai Kleinbard">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X Card Embed Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Junkyard Shelter — Matte Gouache 3D Salvage World">
+    <meta name="twitter:description" content="Atmospheric matte-gouache Three.js world by Kai Kleinbard set among rolling hills, forest groves, and distant villages. Forage weathered scrap, assemble shelter against shifting weather, and listen to procedural Web Audio ambience.">
+    <meta name="twitter:image" content="https://cre8ture.github.io/junkyard-shelter/og-preview.jpg">
+    <meta name="twitter:image:alt" content="Junkyard Shelter — Matte gouache 3D rolling hills and scrap shelter world built with Three.js by Kai Kleinbard">
+    <meta name="twitter:url" content="https://cre8ture.github.io/junkyard-shelter/">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Junkyard Shelter \u2014 Matte Gouache 3D Salvage World",
+        "description": "Atmospheric matte-gouache Three.js world by Kai Kleinbard set among rolling hills, forest groves, and distant villages. Forage weathered scrap, assemble shelter against shifting weather, and listen to procedural Web Audio ambience.",
+        "url": "https://cre8ture.github.io/junkyard-shelter/",
+        "image": "https://cre8ture.github.io/junkyard-shelter/og-preview.jpg",
+        "thumbnailUrl": "https://cre8ture.github.io/junkyard-shelter/og-preview.jpg",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Person",
+            "name": "Kai Kleinbard",
+            "url": "https://cube.kaik.space/"
+        },
+        "creator": {
+            "@type": "Person",
+            "name": "Kai Kleinbard",
+            "url": "https://cube.kaik.space/"
+        }
+    }
+    </script>
+
+    <!-- Shared Portfolio Analytics (Free GA4 via cube.kaik.space) -->
+    <script defer src="https://cube.kaik.space/analytics.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --paper: #EAE3D2;
+      --ink: #242220;
+      --surface: rgba(234, 227, 210, 0.84);
+      --border: rgba(36, 34, 32, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--paper);
+      color: var(--ink);
+      touch-action: none;
+    }
+
+    #canvasContainer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+    }
+
+    #canvasContainer:active {
+      cursor: grabbing;
+    }
+
+    #canvasContainer canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle matte gouache paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.20;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    }
+
+    /* Minimal icon-only top bars */
+    .top-left-bar {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      left: max(14px, env(safe-area-inset-left, 14px));
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-right-bar {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      right: max(14px, env(safe-area-inset-right, 14px));
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+      transition: opacity 0.2s ease, transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.86);
+    }
+
+    .icon-btn:hover {
+      background: rgba(234, 227, 210, 0.96);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: var(--ink);
+    }
+
+    .icon-btn:active svg {
+      stroke: var(--paper);
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom mobile-friendly dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      z-index: 14;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 max(14px, env(safe-area-inset-left, 14px));
+      pointer-events: none;
+      gap: 10px;
+    }
+
+    /* Smooth touch joystick for mobile walking */
+    .joystick-zone {
+      pointer-events: auto;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(5px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .joystick-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px dashed rgba(36, 34, 32, 0.22);
+      pointer-events: none;
+    }
+
+    .joystick-knob {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: 0.82;
+      pointer-events: none;
+      transform: translate(0px, 0px);
+      transition: opacity 0.15s ease;
+    }
+
+    .joystick-zone.active .joystick-knob {
+      opacity: 1;
+    }
+
+    /* Center carry tray */
+    .carry-tray {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 7px 9px;
+      min-height: 58px;
+      backdrop-filter: blur(5px);
+      transition: opacity 0.2s ease;
+    }
+
+    .carry-tray.empty {
+      opacity: 0.48;
+    }
+
+    .carry-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px dashed rgba(36, 34, 32, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      background: rgba(255, 255, 255, 0.2);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .carry-slot.filled {
+      border-style: solid;
+      border-color: rgba(36, 34, 32, 0.36);
+      background: rgba(234, 227, 210, 0.94);
+    }
+
+    .carry-slot.filled:active {
+      transform: scale(0.92);
+    }
+
+    .carry-slot canvas {
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+    }
+
+    /* Bottom-right piece transform buttons */
+    .action-cluster {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      min-width: 96px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: transform 0.12s ease, opacity 0.18s ease, background-color 0.12s ease;
+    }
+
+    .action-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.84);
+    }
+
+    .action-btn:active {
+      transform: scale(0.92);
+      background: var(--ink);
+    }
+
+    .action-btn:active svg {
+      stroke: var(--paper);
+    }
+
+    .action-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 640px) {
+      .joystick-zone {
+        width: 82px;
+        height: 82px;
+      }
+      .joystick-ring {
+        width: 56px;
+        height: 56px;
+      }
+      .joystick-knob {
+        width: 32px;
+        height: 32px;
+      }
+      .carry-tray {
+        gap: 5px;
+        padding: 5px 7px;
+        min-height: 50px;
+      }
+      .carry-slot {
+        width: 36px;
+        height: 36px;
+      }
+      .carry-slot canvas {
+        width: 30px;
+        height: 30px;
+      }
+      .action-cluster {
+        min-width: 82px;
+      }
+      .action-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvasContainer"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top-left: Return to shelter icon -->
+  <div class="top-left-bar">
+    <button class="icon-btn hidden" id="btnReturnShelter" aria-label="Walk back to shelter">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Top-right: Weather cycle, Sound, Reset (icon-only) -->
+  <div class="top-right-bar">
+    <button class="icon-btn" id="btnWeather" aria-label="Change weather">
+      <span id="weatherIconWrap"></span>
+    </button>
+    <button class="icon-btn" id="btnSound" aria-label="Toggle sound">
+      <svg id="soundIcon" viewBox="0 0 24 24">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+    <button class="icon-btn" id="btnReset" aria-label="Reset world">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <polyline points="3 3 3 8 8 8"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bottom mobile-friendly dock -->
+  <div class="bottom-dock">
+    <div class="joystick-zone" id="joystickZone" aria-label="Move character">
+      <div class="joystick-ring"></div>
+      <div class="joystick-knob" id="joystickKnob"></div>
+    </div>
+
+    <div class="carry-tray empty" id="carryTray" aria-label="Carried scrap"></div>
+
+    <div class="action-cluster">
+      <button class="action-btn hidden" id="btnTrash" aria-label="Return piece to junkyard">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="action-row">
+        <button class="action-btn hidden" id="btnTilt" aria-label="Tilt piece">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="5" rx="1" transform="rotate(-24 12 12.5)"></rect>
+            <path d="M17 5l2 2-2 2"></path>
+          </svg>
+        </button>
+        <button class="action-btn hidden" id="btnRotate" aria-label="Rotate piece">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. MATTE GOUACHE PALETTE, WEATHER & SCRAP ITEM CATALOG
+      // =========================================================================
+      const PAL = {
+        paper:       0xEAE3D2,
+        charcoal:    0x242220,
+        rust:        0xB84E2B,
+        slate:       0x5D7A8C,
+        olive:       0x58664A,
+        sage:        0x73805E,
+        ochre:       0xC79B52,
+        offwhite:    0xE4DFD3,
+        umber:       0x5E4332,
+        darkUmber:   0x3D2C22,
+        earth:       0x8E7A61,
+        terracotta:  0xA94F35,
+        warmGlow:    0xF5BE5E,
+        windowGlass: 0x7A7368,
+        plum:        0x523E48
+      };
+
+      const WEATHERS = [
+        {
+          id: 'clear',
+          sky: 0xEAE3D2,
+          fogDensity: 0.0085,
+          wind: 0.12,
+          rain: 0,
+          snow: 0,
+          hail: 0,
+          sunInt: 0.72,
+          icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`
+        },
+        {
+          id: 'wind',
+          sky: 0xE3DCC9,
+          fogDensity: 0.0105,
+          wind: 1.0,
+          rain: 0,
+          snow: 0,
+          hail: 0,
+          sunInt: 0.62,
+          icon: `<svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path><path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path></svg>`
+        },
+        {
+          id: 'rain',
+          sky: 0xD2D0C7,
+          fogDensity: 0.014,
+          wind: 0.45,
+          rain: 1.0,
+          snow: 0,
+          hail: 0,
+          sunInt: 0.42,
+          icon: `<svg viewBox="0 0 24 24"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"></path><path d="M8 15v5M12 17v5M16 15v5"></path></svg>`
+        },
+        {
+          id: 'snow',
+          sky: 0xE5E5DF,
+          fogDensity: 0.0135,
+          wind: 0.22,
+          rain: 0,
+          snow: 1.0,
+          hail: 0,
+          sunInt: 0.55,
+          icon: `<svg viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"></path></svg>`
+        },
+        {
+          id: 'hail',
+          sky: 0xC9C7BE,
+          fogDensity: 0.016,
+          wind: 0.85,
+          rain: 0.22,
+          snow: 0,
+          hail: 1.0,
+          sunInt: 0.36,
+          icon: `<svg viewBox="0 0 24 24"><path d="M20 15.2A4.5 4.5 0 0 0 17.5 7h-1.8A7 7 0 1 0 4 13.9"></path><circle cx="8" cy="18" r="1.2" fill="currentColor"></circle><circle cx="12" cy="20" r="1.2" fill="currentColor"></circle><circle cx="16" cy="18" r="1.2" fill="currentColor"></circle></svg>`
+        }
+      ];
+
+      const ITEM_DEFS = {
+        fridge:     { sx: 1.2,  sy: 2.25, sz: 1.1,  weight: 5.0, solid: true,  waterproof: true,  mat: 'metal_heavy', color: '#5D7A8C' },
+        cardoor:    { sx: 1.85, sy: 1.55, sz: 0.26, weight: 3.1, solid: true,  waterproof: true,  mat: 'metal_med',   color: '#E4DFD3' },
+        sheetmetal: { sx: 3.3,  sy: 0.16, sz: 2.05, weight: 1.4, solid: true,  waterproof: true,  mat: 'metal_thin',  color: '#B84E2B' },
+        oildrum:    { sx: 1.08, sy: 1.62, sz: 1.08, weight: 4.5, solid: true,  waterproof: true,  mat: 'metal_heavy', color: '#7D3B26' },
+        carroof:    { sx: 3.1,  sy: 0.42, sz: 2.1,  weight: 3.6, solid: true,  waterproof: true,  mat: 'metal_med',   color: '#34302E' },
+        tv:         { sx: 1.22, sy: 1.02, sz: 0.92, weight: 3.0, solid: true,  waterproof: true,  mat: 'wood',        color: '#5E4332' },
+        crate:      { sx: 1.42, sy: 1.18, sz: 1.22, weight: 2.9, solid: true,  waterproof: true,  mat: 'wood',        color: '#58664A' },
+        tire:       { sx: 1.12, sy: 0.5,  sz: 1.12, weight: 4.2, solid: true,  waterproof: false, mat: 'rubber',      color: '#242220' },
+        fence:      { sx: 2.25, sy: 1.32, sz: 0.2,  weight: 1.6, solid: false, waterproof: false, mat: 'wood',        color: '#E4DFD3' },
+        plank:      { sx: 3.1,  sy: 0.2,  sz: 0.72, weight: 2.2, solid: true,  waterproof: true,  mat: 'wood',        color: '#8C6849' },
+        sign:       { sx: 0.86, sy: 2.1,  sz: 0.24, weight: 2.4, solid: false, waterproof: false, mat: 'metal_med',   color: '#C79B52' },
+        cushion:    { sx: 1.1,  sy: 0.44, sz: 1.0,  weight: 1.0, solid: true,  waterproof: false, mat: 'soft',        color: '#523E48' }
+      };
+
+      const MAX_CARRY = 6;
+
+      // =========================================================================
+      // 2. PROCEDURAL WEB AUDIO
+      // =========================================================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.initialized = false;
+          this.rainGain = null;
+          this.windGain = null;
+        }
+
+        ensureInit() {
+          if (!this.enabled) return;
+          if (!this.initialized) {
+            try {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return;
+              this.ctx = new AudioCtx();
+              this._setupAmbient();
+              this.initialized = true;
+            } catch (e) {
+              this.enabled = false;
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        _setupAmbient() {
+          const c = this.ctx;
+          const size = c.sampleRate * 2;
+          const buf = c.createBuffer(1, size, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+
+          const rSrc = c.createBufferSource();
+          rSrc.buffer = buf; rSrc.loop = true;
+          const rFil = c.createBiquadFilter();
+          rFil.type = 'bandpass'; rFil.frequency.value = 1450; rFil.Q.value = 0.7;
+          this.rainGain = c.createGain(); this.rainGain.gain.value = 0;
+          rSrc.connect(rFil); rFil.connect(this.rainGain); this.rainGain.connect(c.destination);
+          rSrc.start();
+
+          const wSrc = c.createBufferSource();
+          wSrc.buffer = buf; wSrc.loop = true;
+          const wFil = c.createBiquadFilter();
+          wFil.type = 'bandpass'; wFil.frequency.value = 280; wFil.Q.value = 1.6;
+          this.windGain = c.createGain(); this.windGain.gain.value = 0;
+          wSrc.connect(wFil); wFil.connect(this.windGain); this.windGain.connect(c.destination);
+          wSrc.start();
+        }
+
+        updateAmbient(w) {
+          if (!this.initialized || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const r = this.enabled ? (w.rain * 0.03 + w.hail * 0.02) : 0;
+          const wi = this.enabled ? (w.wind * 0.034) : 0;
+          this.rainGain.gain.setTargetAtTime(r, now, 0.35);
+          this.windGain.gain.setTargetAtTime(wi, now, 0.45);
+        }
+
+        playTone(f1, f2, dur, vol, type = 'triangle') {
+          if (!this.enabled) return;
+          this.ensureInit();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, now);
+          osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.01);
+        }
+
+        playPickup() { this.playTone(175, 270, 0.08, 0.05, 'triangle'); }
+        playRotate() { this.playTone(280, 360, 0.045, 0.035, 'sine'); }
+        playStep()   { this.playTone(105 + Math.random() * 20, 65, 0.045, 0.018, 'sine'); }
+        playPlace(mat) {
+          if (mat === 'metal_heavy') this.playTone(95, 44, 0.16, 0.085, 'sine');
+          else if (mat === 'metal_thin') this.playTone(290, 165, 0.12, 0.06, 'triangle');
+          else if (mat === 'rubber') this.playTone(84, 42, 0.11, 0.07, 'sine');
+          else if (mat === 'soft') this.playTone(140, 88, 0.08, 0.04, 'sine');
+          else this.playTone(124, 62, 0.13, 0.065, 'triangle');
+        }
+        playHailClink() {
+          if (!this.enabled || !this.ctx || Math.random() > 0.15) return;
+          this.playTone(900 + Math.random() * 520, 690, 0.028, 0.011, 'sine');
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      // =========================================================================
+      // 3. UI & GLOBAL STATE
+      // =========================================================================
+      const container = document.getElementById('canvasContainer');
+      const ui = {
+        btnReturnShelter: document.getElementById('btnReturnShelter'),
+        btnWeather: document.getElementById('btnWeather'),
+        weatherIconWrap: document.getElementById('weatherIconWrap'),
+        btnSound: document.getElementById('btnSound'),
+        soundIcon: document.getElementById('soundIcon'),
+        btnReset: document.getElementById('btnReset'),
+        joystickZone: document.getElementById('joystickZone'),
+        joystickKnob: document.getElementById('joystickKnob'),
+        carryTray: document.getElementById('carryTray'),
+        btnRotate: document.getElementById('btnRotate'),
+        btnTilt: document.getElementById('btnTilt'),
+        btnTrash: document.getElementById('btnTrash')
+      };
+
+      const state = {
+        // Third-person camera orbiting around the moving figure
+        camTarget: new THREE.Vector3(0, 1.4, 0),
+        yaw: 0.15,
+        targetYaw: 0.15,
+        pitch: 0.30,
+        targetPitch: 0.30,
+        dist: 11.2,
+        targetDist: 11.2,
+
+        // Moving 3D Character state
+        charPos: new THREE.Vector3(0, 0, 1.2),
+        charYaw: Math.PI,
+        charSpeed: 0,
+        walkCycle: 0,
+        stepSoundAccum: 0,
+        walkGoal: null,       // THREE.Vector3 | null
+        pickupTarget: null,   // { id, item } | null
+        pickupAnim: 0,        // 0..1 reach/bob animation
+
+        // World collections
+        worldItems: [],
+        placedItems: [],
+        carried: [],
+        nextId: 1,
+
+        // Interaction
+        dragging: null,
+        orbiting: null,
+        pointerDownPos: { x: 0, y: 0 },
+        selectedId: null,
+        selectionBox: null,
+
+        // Weather
+        weatherIndex: 0,
+        weatherTimer: 0,
+        weatherInterval: 28,
+        skyColor: new THREE.Color(PAL.paper),
+        snowAccum: 0,
+
+        // Shelter enclosure feedback (internal only, no text)
+        shelterCozy: 0,
+        charWet: 0,
+        charCold: 0,
+        charWind: 0,
+
+        // Controls
+        keys: {},
+        joyVec: { x: 0, y: 0 },
+        time: 0
+      };
+
+      function seededRand(seed) {
+        const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      // =========================================================================
+      // 4. ORGANIC ROLLING HILLS HEIGHT FUNCTION (ZERO SPIKY MOUNTAINS)
+      // =========================================================================
+      function getTerrainHeight(x, z) {
+        const r = Math.hypot(x, z);
+        // Flat walkable shelter clearing & inner junkyard (r <= 17)
+        if (r <= 17) return 0;
+
+        // Smooth Hermite blend from flat yard into gentle rolling hills
+        const t = Math.min(1, (r - 17) / 28);
+        const blend = t * t * (3 - 2 * t);
+
+        // Soft multi-octave rolling countryside waves
+        const h1 = Math.sin(x * 0.032 + 0.7) * Math.cos(z * 0.028 - 0.4) * 5.2;
+        const h2 = Math.sin(x * 0.068 - z * 0.052 + 1.9) * 2.1;
+        const h3 = Math.cos(x * 0.018 + z * 0.021) * 3.8;
+        const baseRise = Math.min(9.5, (r - 17) * 0.11);
+
+        const raw = Math.max(0, baseRise + h1 + h2 + h3 * 0.65);
+        return raw * blend;
+      }
+
+      // =========================================================================
+      // 5. THREE.JS SCENE, CAMERA & MATTE GOUACHE LIGHTING
+      // =========================================================================
+      const scene = new THREE.Scene();
+      scene.background = state.skyColor.clone();
+      scene.fog = new THREE.FogExp2(PAL.paper, 0.0085);
+
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 240);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      const hemiLight = new THREE.HemisphereLight(0xFAF4E6, 0x4E4237, 0.85);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xFFF3DE, 0.72);
+      dirLight.position.set(22, 34, 18);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 4;
+      dirLight.shadow.camera.far = 95;
+      const dCam = 28;
+      dirLight.shadow.camera.left = -dCam;
+      dirLight.shadow.camera.right = dCam;
+      dirLight.shadow.camera.top = dCam;
+      dirLight.shadow.camera.bottom = -dCam;
+      dirLight.shadow.bias = -0.0005;
+      scene.add(dirLight);
+
+      // Scene layers
+      const envGroup = new THREE.Group();
+      const junkGroup = new THREE.Group();
+      const placedGroup = new THREE.Group();
+      const weatherGroup = new THREE.Group();
+      const fxGroup = new THREE.Group();
+      scene.add(envGroup, junkGroup, placedGroup, weatherGroup, fxGroup);
+
+      const matCache = new Map();
+      function gouacheMat(hex, opts = {}) {
+        const key = `${hex}_${opts.flat ? 1 : 0}_${opts.op ?? 1}`;
+        if (matCache.has(key)) return matCache.get(key);
+        const m = new THREE.MeshLambertMaterial({
+          color: hex,
+          flatShading: Boolean(opts.flat),
+          transparent: opts.op !== undefined && opts.op < 1,
+          opacity: opts.op ?? 1
+        });
+        matCache.set(key, m);
+        return m;
+      }
+
+      const inkEdgeMat = new THREE.LineBasicMaterial({
+        color: PAL.charcoal,
+        transparent: true,
+        opacity: 0.30
+      });
+
+      function addPart(parent, geo, mat, x = 0, y = 0, z = 0, addInk = true) {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        if (addInk) {
+          const edges = new THREE.EdgesGeometry(geo, 30);
+          mesh.add(new THREE.LineSegments(edges, inkEdgeMat));
+        }
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // =========================================================================
+      // 6. SURROUNDING WORLD: ROLLING HILLS, FOREST GROVES & DISTANT VILLAGES
+      // =========================================================================
+      const worldAnim = {
+        trees: [],
+        villageWindows: [],
+        chimneySmoke: [],
+        groundSnowMesh: null,
+        shelterLanternLight: null,
+        shelterLanternBulb: null,
+        tapRings: []
+      };
+
+      let terrainMesh = null;
+
+      function buildLandscape() {
+        while (envGroup.children.length) envGroup.remove(envGroup.children[0]);
+        worldAnim.trees = [];
+        worldAnim.villageWindows = [];
+        worldAnim.chimneySmoke = [];
+
+        // 1. Organic Rolling Hills Terrain with Vertex Colors
+        const size = 240;
+        const segs = 92;
+        const geo = new THREE.PlaneGeometry(size, size, segs, segs);
+        geo.rotateX(-Math.PI / 2);
+
+        const pos = geo.attributes.position;
+        const colors = new Float32Array(pos.count * 3);
+
+        const cClearing = new THREE.Color(0xA6967D); // Brushed warm earth
+        const cYard     = new THREE.Color(0x7D6E59); // Dusty ochre-earth junkyard
+        const cOlive    = new THREE.Color(0x697654); // Muted olive hillside
+        const cSage     = new THREE.Color(0x7C8969); // Soft sage meadow
+        const cRidge    = new THREE.Color(0x73858A); // Hazy slate-blue distant ridge
+        const tmpCol    = new THREE.Color();
+
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const z = pos.getZ(i);
+          const y = getTerrainHeight(x, z);
+          pos.setY(i, y);
+
+          const r = Math.hypot(x, z);
+          if (r < 4.8) {
+            tmpCol.copy(cClearing);
+          } else if (r < 19) {
+            const k = (r - 4.8) / 14.2;
+            tmpCol.copy(cClearing).lerp(cYard, k);
+          } else if (r < 52) {
+            const k = (r - 19) / 33;
+            tmpCol.copy(cYard).lerp(cOlive, k);
+            const patch = (Math.sin(x * 0.08) * Math.cos(z * 0.08)) * 0.5 + 0.5;
+            tmpCol.lerp(cSage, patch * 0.45 * k);
+          } else {
+            const k = Math.min(1, (r - 52) / 55);
+            tmpCol.copy(cSage).lerp(cRidge, k * 0.72);
+          }
+
+          colors[i * 3] = tmpCol.r;
+          colors[i * 3 + 1] = tmpCol.g;
+          colors[i * 3 + 2] = tmpCol.b;
+        }
+
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geo.computeVertexNormals();
+
+        const terrainMat = new THREE.MeshLambertMaterial({
+          vertexColors: true,
+          flatShading: true
+        });
+        terrainMesh = new THREE.Mesh(geo, terrainMat);
+        terrainMesh.receiveShadow = true;
+        envGroup.add(terrainMesh);
+
+        // Soft snow blanket overlay over the flat yard & hills
+        const snowGeo = geo.clone();
+        const snowMat = new THREE.MeshLambertMaterial({
+          color: 0xF4F2EB,
+          transparent: true,
+          opacity: 0,
+          flatShading: true
+        });
+        worldAnim.groundSnowMesh = new THREE.Mesh(snowGeo, snowMat);
+        worldAnim.groundSnowMesh.position.y = 0.04;
+        worldAnim.groundSnowMesh.receiveShadow = true;
+        envGroup.add(worldAnim.groundSnowMesh);
+
+        // 2. Central Shelter Clearing Circle & Lantern Post
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(4.15, 4.3, 48),
+          new THREE.MeshBasicMaterial({ color: PAL.paper, transparent: true, opacity: 0.36, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.03;
+        envGroup.add(ring);
+
+        // Small wooden lantern post in the shelter clearing
+        const post = new THREE.Group();
+        addPart(post, new THREE.CylinderGeometry(0.06, 0.08, 1.35, 7), gouacheMat(PAL.umber), 0, 0.67, 0, false);
+        addPart(post, new THREE.BoxGeometry(0.24, 0.32, 0.24), gouacheMat(PAL.charcoal), 0, 1.46, 0, false);
+        worldAnim.shelterLanternBulb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.15, 0.19, 0.15),
+          new THREE.MeshBasicMaterial({ color: PAL.warmGlow, transparent: true, opacity: 0.18 })
+        );
+        worldAnim.shelterLanternBulb.position.set(0, 1.46, 0);
+        post.add(worldAnim.shelterLanternBulb);
+
+        worldAnim.shelterLanternLight = new THREE.PointLight(0xFFB85C, 0, 9.5, 1.5);
+        worldAnim.shelterLanternLight.position.set(0, 1.65, 0);
+        post.add(worldAnim.shelterLanternLight);
+        post.position.set(0, 0, -0.35);
+        envGroup.add(post);
+
+        // 3. Random Organic Forest Groves on the Hillsides
+        const groveCenters = [
+          { x: -28, z: -18, count: 14, spread: 11 },
+          { x: 30,  z: -24, count: 16, spread: 12 },
+          { x: -34, z: 18,  count: 12, spread: 10 },
+          { x: 26,  z: 24,  count: 13, spread: 11 },
+          { x: -6,  z: -42, count: 18, spread: 15 },
+          { x: 46,  z: -4,  count: 12, spread: 12 },
+          { x: -48, z: -36, count: 14, spread: 14 },
+          { x: 12,  z: 42,  count: 12, spread: 12 }
+        ];
+
+        let treeIdx = 0;
+        groveCenters.forEach((grove, gIdx) => {
+          for (let i = 0; i < grove.count; i++) {
+            const ang = seededRand(treeIdx * 19 + 3) * Math.PI * 2;
+            const dist = Math.sqrt(seededRand(treeIdx * 31 + 7)) * grove.spread;
+            const tx = grove.x + Math.cos(ang) * dist;
+            const tz = grove.z + Math.sin(ang) * dist;
+            if (Math.hypot(tx, tz) < 20.5) { treeIdx++; continue; }
+
+            const ty = getTerrainHeight(tx, tz);
+            const isPine = seededRand(treeIdx * 43 + gIdx) > 0.42;
+            const tree = createTree(isPine, treeIdx);
+            tree.position.set(tx, ty - 0.15, tz);
+            envGroup.add(tree);
+            worldAnim.trees.push({ group: tree, phase: seededRand(treeIdx * 13) * Math.PI * 2 });
+            treeIdx++;
+          }
+        });
+
+        // 4. Distant Cozy Hillside Villages (3 organic clusters)
+        const villages = [
+          { x: -38, z: -48, count: 6, hasTower: true },
+          { x: 44,  z: -44, count: 5, hasTower: false },
+          { x: -50, z: 28,  count: 4, hasTower: false }
+        ];
+
+        villages.forEach((v, vIdx) => {
+          buildVillage(v.x, v.z, v.count, v.hasTower, vIdx);
+        });
+      }
+
+      function createTree(isPine, seed) {
+        const g = new THREE.Group();
+        const scale = 0.85 + seededRand(seed * 23) * 0.65;
+
+        const pineColors = [0x4B5B41, 0x58664A, 0x43513A];
+        const leafColors = [0x58664A, 0x73805E, 0x8F7C4B, 0x9C5E3B];
+
+        if (isPine) {
+          addPart(g, new THREE.CylinderGeometry(0.14, 0.22, 1.4, 6), gouacheMat(PAL.umber), 0, 0.7, 0, false);
+          const col = pineColors[seed % pineColors.length];
+          const mat = gouacheMat(col, { flat: true });
+          addPart(g, new THREE.ConeGeometry(1.35, 2.2, 7), mat, 0, 2.1, 0, false);
+          addPart(g, new THREE.ConeGeometry(1.05, 1.9, 7), mat, 0, 3.3, 0, false);
+          addPart(g, new THREE.ConeGeometry(0.68, 1.5, 7), mat, 0, 4.3, 0, false);
+        } else {
+          addPart(g, new THREE.CylinderGeometry(0.16, 0.26, 1.8, 6), gouacheMat(PAL.umber), 0, 0.9, 0, false);
+          const col = leafColors[seed % leafColors.length];
+          const mat = gouacheMat(col, { flat: true });
+          // Rounded organic cluster canopy
+          addPart(g, new THREE.DodecahedronGeometry(1.15, 0), mat, 0, 2.55, 0, false);
+          addPart(g, new THREE.DodecahedronGeometry(0.85, 0), mat, 0.75, 2.2, 0.35, false);
+          addPart(g, new THREE.DodecahedronGeometry(0.82, 0), mat, -0.7, 2.25, -0.3, false);
+          addPart(g, new THREE.DodecahedronGeometry(0.76, 0), mat, 0.15, 3.25, -0.2, false);
+        }
+
+        g.scale.setScalar(scale);
+        g.rotation.y = seededRand(seed * 7) * Math.PI * 2;
+        return g;
+      }
+
+      function buildVillage(cx, cz, houseCount, hasTower, vIdx) {
+        const wallColors = [PAL.offwhite, 0xDFD5BE, 0xD2B483];
+        const roofColors = [PAL.terracotta, PAL.charcoal, 0x6E4230];
+
+        for (let i = 0; i < houseCount; i++) {
+          const ang = (i / houseCount) * Math.PI * 2 + vIdx * 0.7;
+          const dist = i === 0 ? 0 : 4.5 + seededRand(vIdx * 31 + i * 17) * 6.5;
+          const hx = cx + Math.cos(ang) * dist;
+          const hz = cz + Math.sin(ang) * dist;
+          const hy = getTerrainHeight(hx, hz);
+
+          const house = new THREE.Group();
+          const w = 2.2 + seededRand(i * 11 + vIdx) * 1.4;
+          const h = 1.6 + seededRand(i * 13 + vIdx) * 0.9;
+          const d = 1.9 + seededRand(i * 19 + vIdx) * 1.0;
+
+          const wallCol = wallColors[(i + vIdx) % wallColors.length];
+          const roofCol = roofColors[(i + vIdx * 2) % roofColors.length];
+
+          // Cottage body
+          addPart(house, new THREE.BoxGeometry(w, h, d), gouacheMat(wallCol), 0, h * 0.5, 0, true);
+
+          // Pitched roof
+          const roof = addPart(
+            house,
+            new THREE.ConeGeometry(Math.max(w, d) * 0.82, h * 0.75, 4),
+            gouacheMat(roofCol, { flat: true }),
+            0, h + h * 0.37, 0, true
+          );
+          roof.rotation.y = Math.PI / 4;
+
+          // Tiny warm glowing windows
+          const winMat = new THREE.MeshBasicMaterial({ color: PAL.warmGlow, transparent: true, opacity: 0.45 });
+          const win1 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.48), winMat);
+          win1.position.set(-w * 0.22, h * 0.54, d * 0.51);
+          house.add(win1);
+          const win2 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.48), winMat);
+          win2.position.set(w * 0.22, h * 0.54, d * 0.51);
+          house.add(win2);
+          worldAnim.villageWindows.push(winMat);
+
+          // Chimney + gentle rising smoke puffs on select cottages
+          if (i % 2 === 0) {
+            const chX = w * 0.26;
+            addPart(house, new THREE.BoxGeometry(0.35, 0.8, 0.35), gouacheMat(PAL.umber), chX, h + 0.55, -d * 0.15, false);
+            for (let s = 0; s < 3; s++) {
+              const puff = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(0.22, 0),
+                new THREE.MeshBasicMaterial({ color: 0xECE8DE, transparent: true, opacity: 0.32 })
+              );
+              const worldTop = new THREE.Vector3(hx + chX, hy + h + 1.0, hz);
+              puff.position.copy(worldTop);
+              envGroup.add(puff);
+              worldAnim.chimneySmoke.push({
+                mesh: puff,
+                origin: worldTop,
+                phase: (s / 3) + seededRand(i * 7 + vIdx)
+              });
+            }
+          }
+
+          house.position.set(hx, hy - 0.2, hz);
+          house.rotation.y = Math.atan2(-hx, -hz) + (seededRand(i * 29) - 0.5) * 0.9;
+          envGroup.add(house);
+        }
+
+        // Optional distant water tower for village silhouette charm
+        if (hasTower) {
+          const tx = cx + 7.5;
+          const tz = cz - 4.0;
+          const ty = getTerrainHeight(tx, tz);
+          const tower = new THREE.Group();
+          for (let lx = -1; lx <= 1; lx += 2) {
+            for (let lz = -1; lz <= 1; lz += 2) {
+              addPart(tower, new THREE.CylinderGeometry(0.08, 0.1, 4.2, 6), gouacheMat(PAL.umber), lx * 0.75, 2.1, lz * 0.75, false);
+            }
+          }
+          addPart(tower, new THREE.CylinderGeometry(1.35, 1.35, 2.0, 10), gouacheMat(PAL.slate, { flat: true }), 0, 5.1, 0, true);
+          addPart(tower, new THREE.ConeGeometry(1.5, 0.95, 10), gouacheMat(PAL.charcoal, { flat: true }), 0, 6.55, 0, false);
+          tower.position.set(tx, ty - 0.2, tz);
+          envGroup.add(tower);
+        }
+      }
+
+      // =========================================================================
+      // 7. MOVING, ARTICULATED 3D CHARACTER (THE FIGURE)
+      // =========================================================================
+      const character = {
+        root: new THREE.Group(),
+        body: new THREE.Group(),
+        head: new THREE.Group(),
+        leftLeg: new THREE.Group(),
+        rightLeg: new THREE.Group(),
+        leftArm: new THREE.Group(),
+        rightArm: new THREE.Group(),
+        scarfTail: null,
+        scrapBundle: null,
+        droplets: []
+      };
+
+      function buildCharacter() {
+        const root = character.root;
+
+        // Articulated Legs (pivot at hip y = 0.68)
+        character.leftLeg.position.set(-0.15, 0.68, 0);
+        addPart(character.leftLeg, new THREE.CylinderGeometry(0.085, 0.075, 0.56, 8), gouacheMat(PAL.charcoal), 0, -0.28, 0, false);
+        addPart(character.leftLeg, new THREE.BoxGeometry(0.16, 0.14, 0.26), gouacheMat(PAL.darkUmber), 0, -0.60, 0.05, false);
+        root.add(character.leftLeg);
+
+        character.rightLeg.position.set(0.15, 0.68, 0);
+        addPart(character.rightLeg, new THREE.CylinderGeometry(0.085, 0.075, 0.56, 8), gouacheMat(PAL.charcoal), 0, -0.28, 0, false);
+        addPart(character.rightLeg, new THREE.BoxGeometry(0.16, 0.14, 0.26), gouacheMat(PAL.darkUmber), 0, -0.60, 0.05, false);
+        root.add(character.rightLeg);
+
+        // Torso / Coat
+        character.body.position.set(0, 0.68, 0);
+        root.add(character.body);
+
+        // Cozy ochre/charcoal coat
+        addPart(character.body, new THREE.CylinderGeometry(0.24, 0.39, 0.84, 10), gouacheMat(PAL.ochre, { flat: true }), 0, 0.42, 0, true);
+        // Backpack
+        addPart(character.body, new THREE.BoxGeometry(0.36, 0.44, 0.22), gouacheMat(PAL.umber), 0, 0.46, -0.28, false);
+        // Visible scrap bundle on backpack when carrying items
+        character.scrapBundle = new THREE.Group();
+        addPart(character.scrapBundle, new THREE.BoxGeometry(0.28, 0.22, 0.18), gouacheMat(PAL.rust), -0.06, 0.76, -0.28, false);
+        addPart(character.scrapBundle, new THREE.CylinderGeometry(0.08, 0.08, 0.34, 7), gouacheMat(PAL.slate), 0.12, 0.78, -0.26, false);
+        character.scrapBundle.visible = false;
+        character.body.add(character.scrapBundle);
+
+        // Scarf & fluttering tail
+        const scarfRing = addPart(character.body, new THREE.TorusGeometry(0.21, 0.068, 8, 12), gouacheMat(PAL.rust), 0, 0.84, 0, false);
+        scarfRing.rotation.x = Math.PI / 2;
+        character.scarfTail = addPart(character.body, new THREE.BoxGeometry(0.14, 0.10, 0.54), gouacheMat(PAL.rust), 0.14, 0.78, -0.32, false);
+
+        // Articulated Arms (pivot at shoulder y = 0.74)
+        character.leftArm.position.set(-0.31, 0.74, 0);
+        addPart(character.leftArm, new THREE.CylinderGeometry(0.075, 0.065, 0.52, 8), gouacheMat(PAL.charcoal), 0, -0.24, 0, false);
+        addPart(character.leftArm, new THREE.SphereGeometry(0.075, 8, 8), gouacheMat(PAL.offwhite), 0, -0.52, 0, false);
+        character.body.add(character.leftArm);
+
+        character.rightArm.position.set(0.31, 0.74, 0);
+        addPart(character.rightArm, new THREE.CylinderGeometry(0.075, 0.065, 0.52, 8), gouacheMat(PAL.charcoal), 0, -0.24, 0, false);
+        addPart(character.rightArm, new THREE.SphereGeometry(0.075, 8, 8), gouacheMat(PAL.offwhite), 0, -0.52, 0, false);
+        character.body.add(character.rightArm);
+
+        // Head & Cap
+        character.head.position.set(0, 1.08, 0);
+        addPart(character.head, new THREE.SphereGeometry(0.23, 12, 10), gouacheMat(PAL.offwhite), 0, 0, 0, false);
+        const cap = addPart(character.head, new THREE.SphereGeometry(0.245, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56), gouacheMat(PAL.charcoal), 0, 0.03, 0, false);
+        cap.rotation.x = -0.1;
+        addPart(character.head, new THREE.CylinderGeometry(0.27, 0.27, 0.04, 12), gouacheMat(PAL.charcoal), 0, 0.04, 0.05, false);
+        character.body.add(character.head);
+
+        // Rain droplets off cap when exposed
+        for (let i = 0; i < 4; i++) {
+          const drop = new THREE.Mesh(
+            new THREE.SphereGeometry(0.032, 6, 6),
+            new THREE.MeshBasicMaterial({ color: PAL.slate, transparent: true, opacity: 0 })
+          );
+          character.head.add(drop);
+          character.droplets.push(drop);
+        }
+
+        root.position.copy(state.charPos);
+        scene.add(root);
+      }
+
+      // =========================================================================
+      // 8. 3D GOUACHE SCRAP ITEM FACTORY
+      // =========================================================================
+      function createJunkMesh(type) {
+        const def = ITEM_DEFS[type];
+        const group = new THREE.Group();
+        const { sx, sy, sz } = def;
+
+        if (type === 'fridge') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(PAL.slate), 0, 0, 0);
+          addPart(group, new THREE.BoxGeometry(sx + 0.03, 0.04, sz + 0.03), gouacheMat(PAL.charcoal), 0, sy * 0.16, 0, false);
+          addPart(group, new THREE.BoxGeometry(0.13, 0.34, 0.11), gouacheMat(PAL.charcoal), sx * 0.36, sy * 0.3, sz * 0.52, false);
+          addPart(group, new THREE.BoxGeometry(0.13, 0.42, 0.11), gouacheMat(PAL.charcoal), sx * 0.36, -sy * 0.02, sz * 0.52, false);
+        } else if (type === 'cardoor') {
+          addPart(group, new THREE.BoxGeometry(sx, sy * 0.55, sz), gouacheMat(PAL.offwhite), 0, -sy * 0.22, 0);
+          addPart(group, new THREE.BoxGeometry(sx * 0.88, sy * 0.44, sz * 0.72), gouacheMat(PAL.offwhite), 0.06, sy * 0.26, 0);
+          addPart(group, new THREE.BoxGeometry(sx * 0.72, sy * 0.32, sz * 0.8), gouacheMat(PAL.windowGlass), 0.06, sy * 0.26, 0, false);
+          addPart(group, new THREE.BoxGeometry(0.28, 0.09, sz + 0.08), gouacheMat(PAL.charcoal), -sx * 0.26, -0.04, 0, false);
+        } else if (type === 'sheetmetal') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(PAL.rust), 0, 0, 0);
+          const ribs = 9;
+          for (let i = 0; i < ribs; i++) {
+            const rx = -sx * 0.44 + (i / (ribs - 1)) * sx * 0.88;
+            addPart(group, new THREE.BoxGeometry(0.08, sy + 0.05, sz - 0.04), gouacheMat(0x963C1F), rx, 0, 0, false);
+          }
+        } else if (type === 'oildrum') {
+          addPart(group, new THREE.CylinderGeometry(sx * 0.48, sx * 0.48, sy, 14), gouacheMat(0x7D3B26, { flat: true }), 0, 0, 0);
+          addPart(group, new THREE.CylinderGeometry(sx * 0.51, sx * 0.51, 0.08, 14), gouacheMat(PAL.umber), 0, sy * 0.16, 0, false);
+          addPart(group, new THREE.CylinderGeometry(sx * 0.51, sx * 0.51, 0.08, 14), gouacheMat(PAL.umber), 0, -sy * 0.16, 0, false);
+        } else if (type === 'carroof') {
+          addPart(group, new THREE.BoxGeometry(sx, sy * 0.45, sz), gouacheMat(0x34302E), 0, -sy * 0.2, 0);
+          addPart(group, new THREE.BoxGeometry(sx * 0.82, sy * 0.55, sz * 0.88), gouacheMat(0x45403D), 0, sy * 0.22, 0);
+        } else if (type === 'tv') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(PAL.umber), 0, 0, 0);
+          addPart(group, new THREE.BoxGeometry(sx * 0.62, sy * 0.72, 0.08), gouacheMat(0x4E4A44), -sx * 0.12, 0, sz * 0.5, false);
+          addPart(group, new THREE.CylinderGeometry(0.08, 0.08, 0.08, 10), gouacheMat(PAL.offwhite), sx * 0.34, sy * 0.2, sz * 0.5, false);
+          addPart(group, new THREE.CylinderGeometry(0.08, 0.08, 0.08, 10), gouacheMat(PAL.offwhite), sx * 0.34, -0.05, sz * 0.5, false);
+        } else if (type === 'crate') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(PAL.olive), 0, 0, 0);
+          addPart(group, new THREE.BoxGeometry(sx + 0.06, 0.14, sz + 0.06), gouacheMat(0x46523A), 0, sy * 0.42, 0, false);
+          addPart(group, new THREE.BoxGeometry(sx + 0.06, 0.14, sz + 0.06), gouacheMat(0x46523A), 0, -sy * 0.42, 0, false);
+        } else if (type === 'tire') {
+          const torus = new THREE.TorusGeometry(sx * 0.36, sy * 0.36, 10, 16);
+          const mesh = addPart(group, torus, gouacheMat(PAL.charcoal, { flat: true }), 0, 0, 0);
+          mesh.rotation.x = Math.PI / 2;
+        } else if (type === 'fence') {
+          addPart(group, new THREE.BoxGeometry(sx, 0.12, 0.08), gouacheMat(PAL.offwhite), 0, sy * 0.24, -0.04, false);
+          addPart(group, new THREE.BoxGeometry(sx, 0.12, 0.08), gouacheMat(PAL.offwhite), 0, -sy * 0.24, -0.04, false);
+          for (let i = 0; i < 6; i++) {
+            const px = -sx * 0.45 + (i / 5) * sx * 0.9;
+            addPart(group, new THREE.BoxGeometry(0.22, sy, 0.1), gouacheMat(PAL.offwhite), px, 0, 0.02);
+          }
+        } else if (type === 'plank') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(0x8C6849), 0, 0, 0);
+          addPart(group, new THREE.BoxGeometry(sx - 0.1, sy + 0.02, 0.06), gouacheMat(PAL.umber), 0, 0, 0, false);
+        } else if (type === 'sign') {
+          addPart(group, new THREE.CylinderGeometry(0.055, 0.075, sy * 0.85, 8), gouacheMat(0x6E6254), 0, -sy * 0.08, 0, false);
+          const disc = addPart(group, new THREE.CylinderGeometry(0.42, 0.42, 0.08, 16), gouacheMat(PAL.charcoal), 0, sy * 0.32, 0, false);
+          disc.rotation.x = Math.PI / 2;
+          addPart(group, new THREE.BoxGeometry(0.82, 0.17, 0.1), gouacheMat(PAL.ochre), 0, sy * 0.32, 0, false);
+        } else if (type === 'cushion') {
+          addPart(group, new THREE.BoxGeometry(sx, sy, sz), gouacheMat(PAL.offwhite), 0, 0, 0);
+          for (let ix = -1; ix <= 1; ix++) {
+            for (let iz = -1; iz <= 1; iz++) {
+              if ((ix + iz) % 2 === 0) {
+                addPart(group, new THREE.BoxGeometry(sx * 0.32, sy + 0.02, sz * 0.32), gouacheMat(PAL.plum), ix * sx * 0.32, 0, iz * sz * 0.32, false);
+              }
+            }
+          }
+        }
+
+        let snowMesh = null;
+        if (def.solid) {
+          const sMat = new THREE.MeshLambertMaterial({ color: 0xF7F5EF, transparent: true, opacity: 0 });
+          snowMesh = new THREE.Mesh(new THREE.BoxGeometry(sx * 0.92, 0.11, sz * 0.92), sMat);
+          snowMesh.position.set(0, sy * 0.5 + 0.05, 0);
+          group.add(snowMesh);
+        }
+
+        return { group, snowMesh };
+      }
+
+      function populateJunkyard() {
+        while (junkGroup.children.length) junkGroup.remove(junkGroup.children[0]);
+        while (placedGroup.children.length) placedGroup.remove(placedGroup.children[0]);
+        state.worldItems = [];
+        state.placedItems = [];
+        state.carried = [];
+        state.selectedId = null;
+        state.dragging = null;
+        state.walkGoal = null;
+        state.pickupTarget = null;
+        state.charPos.set(0, 0, 1.2);
+        state.charYaw = Math.PI;
+        state.camTarget.set(0, 1.4, 1.2);
+        state.targetYaw = 0.15;
+        state.yaw = 0.15;
+        state.targetPitch = 0.30;
+        state.pitch = 0.30;
+        state.targetDist = 11.2;
+        state.dist = 11.2;
+        state.weatherIndex = 0;
+        state.weatherTimer = 0;
+        state.snowAccum = 0;
+
+        const types = Object.keys(ITEM_DEFS);
+
+        // Starter scrap ring right outside the shelter clearing
+        const starter = [
+          { type: 'oildrum',    x: -5.8, z: -1.4 },
+          { type: 'sheetmetal', x: -7.2, z: -4.2 },
+          { type: 'cardoor',    x: -6.1, z: 2.2  },
+          { type: 'crate',      x: 5.8,  z: -1.5 },
+          { type: 'carroof',    x: 7.4,  z: -4.0 },
+          { type: 'fridge',     x: 6.4,  z: 2.4  },
+          { type: 'plank',      x: -4.4, z: -6.2 },
+          { type: 'tv',         x: 4.0,  z: -6.4 },
+          { type: 'sign',       x: -6.8, z: -1.0 }
+        ];
+
+        starter.forEach((s, idx) => spawnWorldItem(s.type, s.x, s.z, idx * 17 + 1));
+
+        // Navigable junkyard clusters around the clearing (r = 8..18.5)
+        for (let i = 0; i < 48; i++) {
+          const ang = seededRand(i * 37 + 9) * Math.PI * 2;
+          const rad = 8.2 + seededRand(i * 53 + 13) * 10.2;
+          const x = Math.cos(ang) * rad;
+          const z = Math.sin(ang) * rad;
+          const type = types[Math.floor(seededRand(i * 71 + 5) * types.length)];
+          spawnWorldItem(type, x, z, i * 19 + 100);
+        }
+
+        updateWeatherUI();
+        renderCarryTray();
+        updateActionButtons();
+      }
+
+      function spawnWorldItem(type, x, z, seed) {
+        const def = ITEM_DEFS[type];
+        const { group, snowMesh } = createJunkMesh(type);
+        const y = getTerrainHeight(x, z) + def.sy * 0.5 + seededRand(seed + 2) * 0.14;
+        group.position.set(x, y, z);
+        group.rotation.set(
+          (seededRand(seed + 3) - 0.5) * 0.18,
+          seededRand(seed + 4) * Math.PI * 2,
+          (seededRand(seed + 5) - 0.5) * 0.2
+        );
+        const id = state.nextId++;
+        group.userData = { itemId: id, kind: 'world' };
+        junkGroup.add(group);
+        state.worldItems.push({ id, type, group, snowMesh, seed });
+      }
+
+      // =========================================================================
+      // 9. 3D WEATHER FX & VISUAL FEEDBACK
+      // =========================================================================
+      const weatherFX = {
+        rainLines: null,
+        rainPos: null,
+        snowPoints: null,
+        snowPos: null,
+        hailMeshes: [],
+        windRibbons: [],
+        dustPuffs: []
+      };
+
+      function initWeatherFX() {
+        // Rain streaks
+        const rainCount = 420;
+        const rainGeo = new THREE.BufferGeometry();
+        weatherFX.rainPos = new Float32Array(rainCount * 6);
+        for (let i = 0; i < rainCount; i++) resetDrop(i, true);
+        rainGeo.setAttribute('position', new THREE.BufferAttribute(weatherFX.rainPos, 3));
+        weatherFX.rainLines = new THREE.LineSegments(
+          rainGeo,
+          new THREE.LineBasicMaterial({ color: 0x4C5E6B, transparent: true, opacity: 0.56 })
+        );
+        weatherFX.rainLines.visible = false;
+        weatherGroup.add(weatherFX.rainLines);
+
+        // Snowflakes
+        const snowCount = 520;
+        const snowGeo = new THREE.BufferGeometry();
+        weatherFX.snowPos = new Float32Array(snowCount * 3);
+        for (let i = 0; i < snowCount; i++) {
+          weatherFX.snowPos[i * 3] = (Math.random() - 0.5) * 38;
+          weatherFX.snowPos[i * 3 + 1] = Math.random() * 18;
+          weatherFX.snowPos[i * 3 + 2] = (Math.random() - 0.5) * 38;
+        }
+        snowGeo.setAttribute('position', new THREE.BufferAttribute(weatherFX.snowPos, 3));
+        weatherFX.snowPoints = new THREE.Points(
+          snowGeo,
+          new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.19, transparent: true, opacity: 0.9 })
+        );
+        weatherFX.snowPoints.visible = false;
+        weatherGroup.add(weatherFX.snowPoints);
+
+        // Hailstones
+        const hailGeo = new THREE.IcosahedronGeometry(0.08, 0);
+        const hailMat = gouacheMat(0xF6F3EC, { flat: true });
+        for (let i = 0; i < 65; i++) {
+          const m = new THREE.Mesh(hailGeo, hailMat);
+          m.visible = false;
+          m.userData = { vx: 2.5, vy: -14, vz: 0, bounced: false };
+          weatherGroup.add(m);
+          weatherFX.hailMeshes.push(m);
+        }
+
+        // Wind ribbons
+        for (let i = 0; i < 16; i++) {
+          const pts = [];
+          for (let k = 0; k < 10; k++) pts.push(new THREE.Vector3(k * 0.36, Math.sin(k * 0.65) * 0.16, 0));
+          const line = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(pts),
+            new THREE.LineBasicMaterial({ color: PAL.charcoal, transparent: true, opacity: 0.24 })
+          );
+          line.position.set((Math.random() - 0.5) * 30, 0.8 + Math.random() * 6, (Math.random() - 0.5) * 26);
+          line.visible = false;
+          weatherGroup.add(line);
+          weatherFX.windRibbons.push(line);
+        }
+      }
+
+      function resetDrop(i, randomY = false) {
+        const cx = state.charPos.x;
+        const cz = state.charPos.z;
+        const x = cx + (Math.random() - 0.5) * 28;
+        const y = randomY ? Math.random() * 16 : 14 + Math.random() * 4;
+        const z = cz + (Math.random() - 0.5) * 28;
+        const idx = i * 6;
+        weatherFX.rainPos[idx] = x;
+        weatherFX.rainPos[idx + 1] = y;
+        weatherFX.rainPos[idx + 2] = z;
+        weatherFX.rainPos[idx + 3] = x - 0.12;
+        weatherFX.rainPos[idx + 4] = y + 0.55;
+        weatherFX.rainPos[idx + 5] = z;
+      }
+
+      function spawnDust3D(pos, count = 5, scale = 0.12) {
+        const geo = new THREE.DodecahedronGeometry(scale, 0);
+        for (let i = 0; i < count; i++) {
+          const mat = new THREE.MeshBasicMaterial({ color: 0x9C8D78, transparent: true, opacity: 0.42 });
+          const m = new THREE.Mesh(geo, mat);
+          m.position.copy(pos).add(new THREE.Vector3((Math.random() - 0.5) * 0.45, 0.08, (Math.random() - 0.5) * 0.45));
+          m.userData = {
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: 0.45 + Math.random() * 0.8,
+            vz: (Math.random() - 0.5) * 1.4,
+            life: 1.0
+          };
+          fxGroup.add(m);
+          weatherFX.dustPuffs.push(m);
+        }
+      }
+
+      function spawnTapRing(x, z) {
+        const y = getTerrainHeight(x, z) + 0.05;
+        const mat = new THREE.MeshBasicMaterial({ color: PAL.charcoal, transparent: true, opacity: 0.48, side: THREE.DoubleSide });
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.28, 24), mat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(x, y, z);
+        ring.userData = { life: 1.0 };
+        fxGroup.add(ring);
+        worldAnim.tapRings.push(ring);
+      }
+
+      // =========================================================================
+      // 10. CHARACTER MOVEMENT, ANIMATION & SHELTER PHYSICS
+      // =========================================================================
+      const _boxA = new THREE.Box3();
+      const _boxB = new THREE.Box3();
+      const _fwd = new THREE.Vector3();
+      const _rgt = new THREE.Vector3();
+      const _moveDir = new THREE.Vector3();
+
+      function stepCharacter(dt) {
+        const w = WEATHERS[state.weatherIndex];
+
+        // Gather manual input (WASD / Arrows / Touch Joystick)
+        _fwd.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw));
+        _rgt.set(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
+        _moveDir.set(0, 0, 0);
+
+        if (state.keys['KeyW'] || state.keys['ArrowUp'])    _moveDir.add(_fwd);
+        if (state.keys['KeyS'] || state.keys['ArrowDown'])  _moveDir.sub(_fwd);
+        if (state.keys['KeyD'] || state.keys['ArrowRight']) _moveDir.add(_rgt);
+        if (state.keys['KeyA'] || state.keys['ArrowLeft'])  _moveDir.sub(_rgt);
+
+        if (Math.hypot(state.joyVec.x, state.joyVec.y) > 0.08) {
+          _moveDir.addScaledVector(_rgt, state.joyVec.x);
+          _moveDir.addScaledVector(_fwd, -state.joyVec.y);
+        }
+
+        const hasManual = _moveDir.lengthSq() > 0.005;
+        if (hasManual) {
+          // Manual movement cancels tap-to-walk or auto-pickup
+          state.walkGoal = null;
+          state.pickupTarget = null;
+          _moveDir.normalize();
+        } else if (state.pickupTarget) {
+          const item = state.pickupTarget.item;
+          const dx = item.group.position.x - state.charPos.x;
+          const dz = item.group.position.z - state.charPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 1.85) {
+            completePickup(state.pickupTarget.item);
+            state.pickupTarget = null;
+          } else {
+            _moveDir.set(dx / dist, 0, dz / dist);
+          }
+        } else if (state.walkGoal) {
+          const dx = state.walkGoal.x - state.charPos.x;
+          const dz = state.walkGoal.z - state.charPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 0.35) {
+            state.walkGoal = null;
+          } else {
+            _moveDir.set(dx / dist, 0, dz / dist);
+          }
+        }
+
+        const maxSpeed = 6.2;
+        const moving = _moveDir.lengthSq() > 0.005;
+        const targetSpeed = moving ? maxSpeed : 0;
+        state.charSpeed += (targetSpeed - state.charSpeed) * Math.min(1, dt * 10);
+
+        if (moving) {
+          state.charPos.x += _moveDir.x * state.charSpeed * dt;
+          state.charPos.z += _moveDir.z * state.charSpeed * dt;
+
+          // Keep character within the navigable junkyard & gentle foothills (r <= 34)
+          const r = Math.hypot(state.charPos.x, state.charPos.z);
+          if (r > 34) {
+            state.charPos.x = (state.charPos.x / r) * 34;
+            state.charPos.z = (state.charPos.z / r) * 34;
+          }
+
+          // Smoothly rotate character toward movement direction
+          const desiredYaw = Math.atan2(_moveDir.x, _moveDir.z);
+          let diff = desiredYaw - state.charYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          state.charYaw += diff * Math.min(1, dt * 12);
+        }
+
+        // Ground height tracking
+        const groundY = getTerrainHeight(state.charPos.x, state.charPos.z);
+        state.charPos.y = groundY;
+
+        character.root.position.copy(state.charPos);
+        character.root.rotation.y = state.charYaw;
+        character.scrapBundle.visible = state.carried.length > 0;
+
+        // Pickup reach/bob animation
+        if (state.pickupAnim > 0) {
+          state.pickupAnim = Math.max(0, state.pickupAnim - dt * 3.4);
+        }
+        const reach = Math.sin(state.pickupAnim * Math.PI);
+
+        // Walk cycle & footstep dust
+        if (state.charSpeed > 0.25) {
+          state.walkCycle += dt * state.charSpeed * 1.9;
+          state.stepSoundAccum += dt * state.charSpeed;
+          if (state.stepSoundAccum > 2.3) {
+            state.stepSoundAccum = 0;
+            sound.playStep();
+            spawnDust3D(state.charPos, 2, 0.085);
+          }
+
+          const swing = Math.sin(state.walkCycle);
+          character.leftLeg.rotation.x = swing * 0.62;
+          character.rightLeg.rotation.x = -swing * 0.62;
+          character.leftArm.rotation.x = -swing * 0.52;
+          character.rightArm.rotation.x = swing * 0.52;
+          character.body.position.y = 0.68 + Math.abs(Math.cos(state.walkCycle)) * 0.08 - reach * 0.14;
+          character.body.rotation.x = 0.07 + reach * 0.32;
+        } else {
+          // Smoothly relax limbs to idle / weather-reactive pose
+          character.leftLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+          character.rightLeg.rotation.x *= Math.max(0, 1 - dt * 10);
+
+          const breath = Math.sin(state.time * 2.2) * 0.015;
+          const shiver = state.charCold > 0.2 ? Math.sin(state.time * 32) * 0.025 * state.charCold : 0;
+          character.body.position.x = shiver;
+          character.body.position.y = 0.68 + breath - (state.charWet * 0.06 + state.charCold * 0.05) - reach * 0.15;
+          character.body.rotation.x = state.charWet * 0.14 + state.charCold * 0.1 + reach * 0.35;
+
+          // Shield head in rain/hail, otherwise gentle idle
+          const shield = state.charWet > 0.35 ? -1.45 * state.charWet : 0;
+          character.rightArm.rotation.x += (shield - character.rightArm.rotation.x) * Math.min(1, dt * 8);
+          character.leftArm.rotation.x *= Math.max(0, 1 - dt * 8);
+
+          // Gentle idle head look-around
+          character.head.rotation.y = Math.sin(state.time * 0.9) * 0.24 * (1 - state.charWet * 0.7);
+        }
+
+        // Scarf flutter
+        if (character.scarfTail) {
+          const fl = Math.sin(state.time * 12 + state.walkCycle) * 0.22 * (0.25 + w.wind + state.charSpeed * 0.12);
+          character.scarfTail.rotation.y = fl;
+          character.scarfTail.rotation.x = 0.15 + w.wind * 0.35 + state.charSpeed * 0.05;
+        }
+
+        // Rain drips off cap when exposed
+        character.droplets.forEach((drop, idx) => {
+          if (state.charWet > 0.35) {
+            const p = ((state.time * 1.8 + idx * 0.25) % 1);
+            const ang = idx * (Math.PI * 0.5) + 0.4;
+            drop.position.set(Math.cos(ang) * 0.25, 0.06 - p * 0.85, Math.sin(ang) * 0.25);
+            drop.material.opacity = (1 - p) * state.charWet * 0.8;
+          } else {
+            drop.material.opacity = 0;
+          }
+        });
+
+        // Show/hide top-left Return to Shelter icon when away from clearing
+        const away = Math.hypot(state.charPos.x, state.charPos.z) > 5.8;
+        ui.btnReturnShelter.classList.toggle('hidden', !away);
+      }
+
+      function completePickup(item) {
+        const idx = state.worldItems.findIndex(w => w.id === item.id);
+        if (idx === -1) return;
+        if (state.carried.length >= MAX_CARRY) return;
+
+        state.worldItems.splice(idx, 1);
+        spawnDust3D(item.group.position, 6, 0.13);
+        junkGroup.remove(item.group);
+        sound.playPickup();
+        state.pickupAnim = 1.0;
+
+        state.carried.push({ id: item.id, type: item.type, seed: item.seed });
+        renderCarryTray();
+      }
+
+      function stepPhysics(dt) {
+        const w = WEATHERS[state.weatherIndex];
+
+        // Stack & settle placed shelter pieces
+        const sorted = [...state.placedItems].sort((a, b) => a.group.position.y - b.group.position.y);
+        for (const p of sorted) p.anchored = false;
+
+        for (let i = 0; i < sorted.length; i++) {
+          const p = sorted[i];
+          _boxA.setFromObject(p.group);
+          const halfH = (_boxA.max.y - _boxA.min.y) * 0.5;
+          let supportY = 0;
+
+          for (let j = 0; j < sorted.length; j++) {
+            if (i === j) continue;
+            const other = sorted[j];
+            if (other.group.position.y >= p.group.position.y - 0.05) continue;
+            _boxB.setFromObject(other.group);
+
+            const overlapX = Math.min(_boxA.max.x, _boxB.max.x) - Math.max(_boxA.min.x, _boxB.min.x);
+            const overlapZ = Math.min(_boxA.max.z, _boxB.max.z) - Math.max(_boxA.min.z, _boxB.min.z);
+            if (overlapX > 0.14 && overlapZ > 0.14) {
+              if (_boxB.max.y <= _boxA.min.y + 0.55) {
+                if (_boxB.max.y > supportY) supportY = _boxB.max.y;
+                if (Math.abs(_boxA.min.y - _boxB.max.y) < 0.2 && ITEM_DEFS[p.type].weight >= 2.8) {
+                  other.anchored = true;
+                }
+              }
+            }
+          }
+
+          const targetY = supportY + halfH;
+          if (p.group.position.y > targetY + 0.01) {
+            p.vy = (p.vy || 0) - 22 * dt;
+            p.group.position.y += p.vy * dt;
+            if (p.group.position.y <= targetY) {
+              p.group.position.y = targetY;
+              if (Math.abs(p.vy) > 3.2) {
+                sound.playPlace(ITEM_DEFS[p.type].mat);
+                spawnDust3D(new THREE.Vector3(p.group.position.x, supportY + 0.05, p.group.position.z), 5);
+              }
+              p.vy = 0;
+            }
+          } else {
+            p.group.position.y = targetY;
+            p.vy = 0;
+          }
+
+          // Light unanchored metal sheets rattle subtly in strong wind
+          const def = ITEM_DEFS[p.type];
+          if (w.wind > 0.35 && def.weight < 2.2 && !p.anchored) {
+            p.group.rotation.z = p.baseRotZ + Math.sin(state.time * 20 + p.seed) * 0.045 * w.wind;
+          } else {
+            p.group.rotation.z = p.baseRotZ;
+          }
+        }
+
+        // Evaluate shelter enclosure around clearing center (0, 0, 0) & character
+        let roofHits = 0;
+        let wallsMask = 0;
+        let charUnderRoof = false;
+
+        for (const p of state.placedItems) {
+          const def = ITEM_DEFS[p.type];
+          _boxA.setFromObject(p.group);
+
+          if (def.waterproof && _boxA.min.y >= 1.2) {
+            if (_boxA.min.x < 0.8 && _boxA.max.x > -0.8 && _boxA.min.z < 0.8 && _boxA.max.z > -0.8) roofHits++;
+            if (
+              state.charPos.x >= _boxA.min.x - 0.15 && state.charPos.x <= _boxA.max.x + 0.15 &&
+              state.charPos.z >= _boxA.min.z - 0.15 && state.charPos.z <= _boxA.max.z + 0.15
+            ) {
+              charUnderRoof = true;
+            }
+          }
+
+          if (def.solid && _boxA.max.y >= 1.0 && _boxA.min.y <= 1.2) {
+            if (_boxA.max.x < -0.25 && _boxA.max.x > -3.8 && Math.abs((_boxA.min.z + _boxA.max.z) * 0.5) < 2.6) wallsMask |= 1;
+            if (_boxA.min.x > 0.25 && _boxA.min.x < 3.8 && Math.abs((_boxA.min.z + _boxA.max.z) * 0.5) < 2.6) wallsMask |= 2;
+            if (_boxA.max.z < -0.25 && _boxA.max.z > -3.8 && Math.abs((_boxA.min.x + _boxA.max.x) * 0.5) < 2.6) wallsMask |= 4;
+          }
+        }
+
+        const hasRoof = roofHits > 0;
+        const wallCount = ((wallsMask & 1) ? 1 : 0) + ((wallsMask & 2) ? 1 : 0) + ((wallsMask & 4) ? 1 : 0);
+
+        const targetCozy = hasRoof && wallCount >= 2 ? 1.0 : (hasRoof && wallCount >= 1 ? 0.6 : (hasRoof ? 0.3 : 0));
+        state.shelterCozy += (targetCozy - state.shelterCozy) * Math.min(1, dt * 2.5);
+
+        const tWet = (w.rain > 0 || w.hail > 0) && !charUnderRoof ? 1 : 0;
+        const tCold = w.snow > 0 && !(charUnderRoof && wallCount >= 1) ? 1 : 0;
+        state.charWet += (tWet - state.charWet) * Math.min(1, dt * 3.5);
+        state.charCold += (tCold - state.charCold) * Math.min(1, dt * 3.5);
+
+        // Warm shelter lantern glow
+        const flicker = 1 + Math.sin(state.time * 6.5) * 0.08;
+        if (worldAnim.shelterLanternLight) {
+          worldAnim.shelterLanternLight.intensity = state.shelterCozy * 2.6 * flicker;
+          worldAnim.shelterLanternBulb.material.opacity = 0.18 + state.shelterCozy * 0.82;
+        }
+      }
+
+      function pointHitsShelterRoof(x, y, z) {
+        if (Math.abs(x) > 4.6 || Math.abs(z) > 4.6 || y > 6.5) return false;
+        for (const p of state.placedItems) {
+          if (!ITEM_DEFS[p.type].waterproof) continue;
+          _boxA.setFromObject(p.group);
+          if (x >= _boxA.min.x && x <= _boxA.max.x && z >= _boxA.min.z && z <= _boxA.max.z && y <= _boxA.max.y && y >= _boxA.min.y) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function stepWeather(dt) {
+        state.weatherTimer += dt;
+        if (state.weatherTimer >= state.weatherInterval) {
+          state.weatherTimer = 0;
+          state.weatherIndex = (state.weatherIndex + 1) % WEATHERS.length;
+          updateWeatherUI();
+        }
+
+        const w = WEATHERS[state.weatherIndex];
+
+        // Smooth sky, fog & sunlight transitions
+        state.skyColor.lerp(new THREE.Color(w.sky), Math.min(1, dt * 1.6));
+        scene.background.copy(state.skyColor);
+        scene.fog.color.copy(state.skyColor);
+        scene.fog.density += (w.fogDensity - scene.fog.density) * Math.min(1, dt * 1.4);
+        dirLight.intensity += (w.sunInt - dirLight.intensity) * Math.min(1, dt * 1.5);
+
+        // Village windows brighten warmly during rain/snow/storms
+        const winOp = (w.rain > 0 || w.snow > 0 || w.hail > 0) ? 0.92 : 0.42;
+        for (const wm of worldAnim.villageWindows) {
+          wm.opacity += (winOp - wm.opacity) * Math.min(1, dt * 1.5);
+        }
+
+        // Gentle tree sway in the wind
+        const swayAmp = 0.018 + w.wind * 0.065;
+        for (const t of worldAnim.trees) {
+          t.group.rotation.z = Math.sin(state.time * (1.6 + w.wind * 2.2) + t.phase) * swayAmp;
+        }
+
+        // Village chimney smoke rising
+        for (const s of worldAnim.chimneySmoke) {
+          s.phase = (s.phase + dt * 0.24) % 1;
+          s.mesh.position.set(
+            s.origin.x + s.phase * (1.2 + w.wind * 3.5),
+            s.origin.y + s.phase * 3.4,
+            s.origin.z + Math.sin(state.time + s.phase * 6) * 0.25
+          );
+          const sc = 0.6 + s.phase * 1.4;
+          s.mesh.scale.setScalar(sc);
+          s.mesh.material.opacity = Math.sin(s.phase * Math.PI) * 0.34;
+        }
+
+        // Snow accumulation on terrain & shelter roofs
+        if (w.snow > 0) state.snowAccum = Math.min(1, state.snowAccum + dt * 0.13);
+        else state.snowAccum = Math.max(0, state.snowAccum - dt * 0.11);
+
+        if (worldAnim.groundSnowMesh) worldAnim.groundSnowMesh.material.opacity = state.snowAccum * 0.68;
+        for (const item of state.worldItems) if (item.snowMesh) item.snowMesh.material.opacity = state.snowAccum * 0.78;
+        for (const item of state.placedItems) if (item.snowMesh) item.snowMesh.material.opacity = state.snowAccum * 0.92;
+
+        // Rain
+        weatherFX.rainLines.visible = w.rain > 0;
+        if (w.rain > 0) {
+          const arr = weatherFX.rainPos;
+          const vx = (2.2 + w.wind * 5.0) * dt;
+          const vy = -17.5 * dt;
+          for (let i = 0; i < arr.length / 6; i++) {
+            const idx = i * 6;
+            arr[idx] += vx;
+            arr[idx + 1] += vy;
+            arr[idx + 3] = arr[idx] - vx * 2.2;
+            arr[idx + 4] = arr[idx + 1] + 0.56;
+            arr[idx + 5] = arr[idx + 2];
+            if (arr[idx + 1] <= 0.05 || pointHitsShelterRoof(arr[idx], arr[idx + 1], arr[idx + 2])) {
+              resetDrop(i, false);
+            }
+          }
+          weatherFX.rainLines.geometry.attributes.position.needsUpdate = true;
+        }
+
+        // Snow
+        weatherFX.snowPoints.visible = w.snow > 0;
+        if (w.snow > 0) {
+          const arr = weatherFX.snowPos;
+          const cx = state.charPos.x, cz = state.charPos.z;
+          for (let i = 0; i < arr.length / 3; i++) {
+            const idx = i * 3;
+            arr[idx] += (0.5 + Math.sin(state.time * 1.5 + i) * 0.7) * dt;
+            arr[idx + 1] -= (1.5 + (i % 5) * 0.22) * dt;
+            if (arr[idx + 1] <= 0.05 || pointHitsShelterRoof(arr[idx], arr[idx + 1], arr[idx + 2])) {
+              arr[idx] = cx + (Math.random() - 0.5) * 34;
+              arr[idx + 1] = 14 + Math.random() * 4;
+              arr[idx + 2] = cz + (Math.random() - 0.5) * 34;
+            }
+          }
+          weatherFX.snowPoints.geometry.attributes.position.needsUpdate = true;
+        }
+
+        // Hail
+        const hailOn = w.hail > 0;
+        for (const h of weatherFX.hailMeshes) {
+          h.visible = hailOn;
+          if (!hailOn) continue;
+          const ud = h.userData;
+          h.position.x += ud.vx * dt;
+          h.position.y += ud.vy * dt;
+          h.position.z += ud.vz * dt;
+          ud.vy -= 18 * dt;
+
+          const hitRoof = !ud.bounced && pointHitsShelterRoof(h.position.x, h.position.y, h.position.z);
+          if (hitRoof || h.position.y <= 0.08) {
+            if (!ud.bounced) {
+              ud.bounced = true;
+              ud.vy = 3.2 + Math.random() * 2.5;
+              ud.vx = (Math.random() - 0.5) * 4;
+              ud.vz = (Math.random() - 0.5) * 4;
+              if (hitRoof) sound.playHailClink();
+            } else {
+              h.position.set(
+                state.charPos.x + (Math.random() - 0.5) * 22,
+                13 + Math.random() * 6,
+                state.charPos.z + (Math.random() - 0.5) * 22
+              );
+              ud.vx = 3.2 + w.wind * 3.2;
+              ud.vy = -14 - Math.random() * 4;
+              ud.vz = 0;
+              ud.bounced = false;
+            }
+          }
+        }
+
+        // Wind ribbons
+        const windOn = w.wind > 0.45;
+        for (let i = 0; i < weatherFX.windRibbons.length; i++) {
+          const r = weatherFX.windRibbons[i];
+          r.visible = windOn;
+          if (!windOn) continue;
+          r.position.x += (9.5 + (i % 4) * 2.5) * w.wind * dt;
+          r.position.y += Math.sin(state.time * 3 + i) * 0.4 * dt;
+          if (r.position.x > state.charPos.x + 17) {
+            r.position.x = state.charPos.x - 17 - Math.random() * 6;
+            r.position.y = 0.7 + Math.random() * 5.5;
+            r.position.z = state.charPos.z + (Math.random() - 0.5) * 24;
+          }
+        }
+
+        // Dust puffs
+        for (let i = weatherFX.dustPuffs.length - 1; i >= 0; i--) {
+          const p = weatherFX.dustPuffs[i];
+          const ud = p.userData;
+          p.position.x += ud.vx * dt;
+          p.position.y += ud.vy * dt;
+          p.position.z += ud.vz * dt;
+          p.scale.multiplyScalar(1 + dt * 0.85);
+          ud.life -= dt * 1.9;
+          p.material.opacity = Math.max(0, ud.life * 0.42);
+          if (ud.life <= 0) {
+            fxGroup.remove(p);
+            weatherFX.dustPuffs.splice(i, 1);
+          }
+        }
+
+        // Tap-to-walk ink rings
+        for (let i = worldAnim.tapRings.length - 1; i >= 0; i--) {
+          const r = worldAnim.tapRings[i];
+          r.userData.life -= dt * 1.7;
+          const sc = 1 + (1 - r.userData.life) * 2.2;
+          r.scale.setScalar(sc);
+          r.material.opacity = Math.max(0, r.userData.life * 0.48);
+          if (r.userData.life <= 0) {
+            fxGroup.remove(r);
+            worldAnim.tapRings.splice(i, 1);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 11. CARRY TRAY (ICON SWATCHES)
+      // =========================================================================
+      function drawMiniIcon(canvas, type) {
+        const c = canvas.getContext('2d');
+        const def = ITEM_DEFS[type];
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        c.save();
+        c.translate(38, 38);
+        c.fillStyle = def.color;
+        c.strokeStyle = '#242220';
+        c.lineWidth = 2.5;
+
+        if (type === 'tire') {
+          c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.fillStyle = '#EAE3D2';
+          c.beginPath(); c.arc(0, 0, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (type === 'oildrum') {
+          c.beginPath(); c.roundRect(-14, -22, 28, 44, 5); c.fill(); c.stroke();
+          c.beginPath(); c.moveTo(-14, -6); c.lineTo(14, -6); c.moveTo(-14, 8); c.lineTo(14, 8); c.stroke();
+        } else if (type === 'sheetmetal' || type === 'carroof' || type === 'plank') {
+          c.beginPath(); c.roundRect(-26, -11, 52, 22, 4); c.fill(); c.stroke();
+        } else if (type === 'sign') {
+          c.beginPath(); c.moveTo(0, -10); c.lineTo(0, 24); c.stroke();
+          c.beginPath(); c.arc(0, -10, 14, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+          const rw = Math.min(44, Math.max(24, def.sx * 20));
+          const rh = Math.min(48, Math.max(22, def.sy * 20));
+          c.beginPath(); c.roundRect(-rw / 2, -rh / 2, rw, rh, 5); c.fill(); c.stroke();
+        }
+        c.restore();
+      }
+
+      function renderCarryTray() {
+        ui.carryTray.innerHTML = '';
+        ui.carryTray.classList.toggle('empty', state.carried.length === 0);
+
+        for (let i = 0; i < MAX_CARRY; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'carry-slot' + (state.carried[i] ? ' filled' : '');
+          if (state.carried[i]) {
+            const mini = document.createElement('canvas');
+            mini.width = 76;
+            mini.height = 76;
+            drawMiniIcon(mini, state.carried[i].type);
+            slot.appendChild(mini);
+
+            slot.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              sound.ensureInit();
+              pullFromTray(i, e);
+            });
+          }
+          ui.carryTray.appendChild(slot);
+        }
+      }
+
+      function pullFromTray(index, e) {
+        const entry = state.carried[index];
+        if (!entry) return;
+        state.carried.splice(index, 1);
+        renderCarryTray();
+        sound.playPickup();
+
+        // Walk character back toward shelter clearing if far out
+        if (Math.hypot(state.charPos.x, state.charPos.z) > 5.0) {
+          state.walkGoal = new THREE.Vector3(0, 0, 1.5);
+        }
+
+        const { group, snowMesh } = createJunkMesh(entry.type);
+        const def = ITEM_DEFS[entry.type];
+        group.position.set(0, def.sy * 0.5 + 1.4, 0);
+        group.userData = { itemId: entry.id, kind: 'placed' };
+        placedGroup.add(group);
+
+        const placedObj = {
+          id: entry.id,
+          type: entry.type,
+          group,
+          snowMesh,
+          seed: entry.seed,
+          vy: 0,
+          baseRotY: 0,
+          baseRotZ: 0,
+          anchored: false
+        };
+
+        state.dragging = { item: placedObj, origin: 'tray' };
+        state.selectedId = placedObj.id;
+        updateDragPosition(e.clientX, e.clientY);
+        updateActionButtons();
+      }
+
+      // =========================================================================
+      // 12. 3D RAYCASTING, TAP-TO-WALK, DRAG-TO-BUILD & CAMERA ORBIT
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      const hitPoint = new THREE.Vector3();
+
+      function setNDC(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      function findRootItem(obj) {
+        let cur = obj;
+        while (cur) {
+          if (cur.userData && cur.userData.itemId) return cur;
+          cur = cur.parent;
+        }
+        return null;
+      }
+
+      function updateDragPosition(clientX, clientY) {
+        if (!state.dragging) return;
+        setNDC(clientX, clientY);
+        raycaster.setFromCamera(pointerNDC, camera);
+
+        const item = state.dragging.item;
+        const def = ITEM_DEFS[item.type];
+
+        // Snap onto top of existing placed pieces for effortless roof stacking
+        const otherMeshes = [];
+        for (const p of state.placedItems) {
+          if (p.id !== item.id) otherMeshes.push(p.group);
+        }
+        const stackHits = raycaster.intersectObjects(otherMeshes, true);
+        if (stackHits.length > 0) {
+          const hitObj = findRootItem(stackHits[0].object);
+          if (hitObj) {
+            _boxB.setFromObject(hitObj);
+            const pt = stackHits[0].point;
+            item.group.position.set(
+              Math.max(-3.9, Math.min(3.9, pt.x)),
+              _boxB.max.y + def.sy * 0.5 + 0.08,
+              Math.max(-3.9, Math.min(3.9, pt.z))
+            );
+            return;
+          }
+        }
+
+        // Otherwise place on the ground inside the Shelter Clearing
+        if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) {
+          const x = Math.max(-3.9, Math.min(3.9, hitPoint.x));
+          const z = Math.max(-3.9, Math.min(3.9, hitPoint.z));
+          item.group.position.set(x, def.sy * 0.5 + 0.25, z);
+        }
+      }
+
+      function onPointerDown(e) {
+        sound.ensureInit();
+        state.pointerDownPos = { x: e.clientX, y: e.clientY };
+        setNDC(e.clientX, e.clientY);
+        raycaster.setFromCamera(pointerNDC, camera);
+
+        // 1. Check placed shelter pieces
+        const placedHits = raycaster.intersectObjects(placedGroup.children, true);
+        if (placedHits.length > 0) {
+          const root = findRootItem(placedHits[0].object);
+          if (root) {
+            const idx = state.placedItems.findIndex(p => p.id === root.userData.itemId);
+            if (idx !== -1) {
+              const picked = state.placedItems.splice(idx, 1)[0];
+              state.dragging = { item: picked, origin: 'placed' };
+              state.selectedId = picked.id;
+              sound.playPickup();
+              updateActionButtons();
+              renderer.domElement.setPointerCapture(e.pointerId);
+              return;
+            }
+          }
+        }
+
+        // 2. Check rummageable junkyard pieces -> character walks over & grabs it!
+        const worldHits = raycaster.intersectObjects(junkGroup.children, true);
+        if (worldHits.length > 0) {
+          const root = findRootItem(worldHits[0].object);
+          if (root) {
+            const found = state.worldItems.find(w => w.id === root.userData.itemId);
+            if (found && state.carried.length < MAX_CARRY) {
+              state.selectedId = null;
+              state.walkGoal = null;
+              state.pickupTarget = { id: found.id, item: found };
+              spawnTapRing(found.group.position.x, found.group.position.z);
+              updateActionButtons();
+              return;
+            }
+          }
+        }
+
+        // 3. Begin camera orbit (or tap-to-walk if released without dragging)
+        state.orbiting = {
+          startX: e.clientX,
+          startY: e.clientY,
+          startYaw: state.targetYaw,
+          startPitch: state.targetPitch
+        };
+        renderer.domElement.setPointerCapture(e.pointerId);
+      }
+
+      function onPointerMove(e) {
+        if (state.dragging) {
+          updateDragPosition(e.clientX, e.clientY);
+          return;
+        }
+        if (state.orbiting) {
+          const dx = e.clientX - state.orbiting.startX;
+          const dy = e.clientY - state.orbiting.startY;
+          state.targetYaw = state.orbiting.startYaw - dx * 0.0065;
+          state.targetPitch = Math.max(0.10, Math.min(0.86, state.orbiting.startPitch + dy * 0.005));
+        }
+      }
+
+      function onPointerUp(e) {
+        if (state.orbiting) {
+          const distMoved = Math.hypot(e.clientX - state.pointerDownPos.x, e.clientY - state.pointerDownPos.y);
+          state.orbiting = null;
+
+          // Short tap on open ground -> Tap-to-walk!
+          if (distMoved < 8) {
+            state.selectedId = null;
+            updateActionButtons();
+            setNDC(e.clientX, e.clientY);
+            raycaster.setFromCamera(pointerNDC, camera);
+            const hits = terrainMesh ? raycaster.intersectObject(terrainMesh, false) : [];
+            if (hits.length > 0) {
+              const pt = hits[0].point;
+              const r = Math.hypot(pt.x, pt.z);
+              if (r <= 34) {
+                state.pickupTarget = null;
+                state.walkGoal = new THREE.Vector3(pt.x, 0, pt.z);
+                spawnTapRing(pt.x, pt.z);
+              }
+            }
+          }
+          return;
+        }
+
+        if (!state.dragging) return;
+        const d = state.dragging;
+        state.dragging = null;
+
+        // Drop back onto Carry Tray to stash
+        const trayRect = ui.carryTray.getBoundingClientRect();
+        if (
+          e.clientX >= trayRect.left - 12 && e.clientX <= trayRect.right + 12 &&
+          e.clientY >= trayRect.top - 16 && state.carried.length < MAX_CARRY
+        ) {
+          placedGroup.remove(d.item.group);
+          state.carried.push({ id: d.item.id, type: d.item.type, seed: d.item.seed });
+          state.selectedId = null;
+          renderCarryTray();
+          updateActionButtons();
+          sound.playPickup();
+          return;
+        }
+
+        d.item.vy = 0;
+        state.placedItems.push(d.item);
+        state.selectedId = d.item.id;
+        sound.playPlace(ITEM_DEFS[d.item.type].mat);
+        updateActionButtons();
+      }
+
+      // =========================================================================
+      // 13. PIECE ACTIONS & TOUCH JOYSTICK
+      // =========================================================================
+      function getSelectedPlaced() {
+        if (state.dragging) return state.dragging.item;
+        if (!state.selectedId) return null;
+        return state.placedItems.find(p => p.id === state.selectedId) || null;
+      }
+
+      function rotateSelectedY() {
+        const p = getSelectedPlaced();
+        if (!p) return;
+        p.baseRotY += Math.PI / 4;
+        p.group.rotation.y = p.baseRotY;
+        sound.playRotate();
+      }
+
+      function tiltSelectedZ() {
+        const p = getSelectedPlaced();
+        if (!p) return;
+        const steps = [0, 0.35, -0.35, Math.PI / 2];
+        let bestIdx = 0, bestDiff = 99;
+        steps.forEach((v, i) => {
+          const diff = Math.abs(p.baseRotZ - v);
+          if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+        });
+        p.baseRotZ = steps[(bestIdx + 1) % steps.length];
+        p.group.rotation.z = p.baseRotZ;
+        sound.playRotate();
+      }
+
+      function returnSelectedToPile() {
+        if (!state.selectedId) return;
+        const idx = state.placedItems.findIndex(p => p.id === state.selectedId);
+        if (idx === -1) return;
+        const p = state.placedItems.splice(idx, 1)[0];
+        spawnDust3D(p.group.position, 6);
+        placedGroup.remove(p.group);
+
+        const ang = Math.random() * Math.PI * 2;
+        spawnWorldItem(p.type, Math.cos(ang) * 7.5, Math.sin(ang) * 7.5, p.seed);
+        state.selectedId = null;
+        sound.playPlace(ITEM_DEFS[p.type].mat);
+        updateActionButtons();
+      }
+
+      function updateActionButtons() {
+        const hasActive = Boolean(state.dragging || state.selectedId);
+        ui.btnRotate.classList.toggle('hidden', !hasActive);
+        ui.btnTilt.classList.toggle('hidden', !hasActive);
+        ui.btnTrash.classList.toggle('hidden', !state.selectedId || Boolean(state.dragging));
+      }
+
+      function updateWeatherUI() {
+        const w = WEATHERS[state.weatherIndex];
+        ui.weatherIconWrap.innerHTML = w.icon;
+        sound.updateAmbient(w);
+      }
+
+      // Smooth touch joystick logic
+      let joyPointerId = null;
+      function updateJoystick(clientX, clientY) {
+        const rect = ui.joystickZone.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const maxR = rect.width * 0.34;
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        ui.joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+        state.joyVec.x = dx / maxR;
+        state.joyVec.y = dy / maxR;
+      }
+
+      ui.joystickZone.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        sound.ensureInit();
+        joyPointerId = e.pointerId;
+        ui.joystickZone.classList.add('active');
+        ui.joystickZone.setPointerCapture(e.pointerId);
+        updateJoystick(e.clientX, e.clientY);
+      });
+      ui.joystickZone.addEventListener('pointermove', (e) => {
+        if (e.pointerId === joyPointerId) updateJoystick(e.clientX, e.clientY);
+      });
+      const endJoy = (e) => {
+        if (e.pointerId !== joyPointerId) return;
+        joyPointerId = null;
+        ui.joystickZone.classList.remove('active');
+        ui.joystickKnob.style.transform = 'translate(0px, 0px)';
+        state.joyVec.x = 0;
+        state.joyVec.y = 0;
+      };
+      ui.joystickZone.addEventListener('pointerup', endJoy);
+      ui.joystickZone.addEventListener('pointercancel', endJoy);
+
+      // =========================================================================
+      // 14. MAIN ANIMATION LOOP
+      // =========================================================================
+      let lastTime = 0;
+      const _desiredCamTarget = new THREE.Vector3();
+
+      function animate(ts) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (ts - lastTime) / 1000 || 0.016);
+        lastTime = ts;
+        state.time += dt;
+
+        stepCharacter(dt);
+        stepPhysics(dt);
+        stepWeather(dt);
+
+        // Smooth third-person follow camera around the moving figure
+        _desiredCamTarget.set(state.charPos.x, state.charPos.y + 1.45, state.charPos.z);
+        state.camTarget.lerp(_desiredCamTarget, Math.min(1, dt * 6.5));
+        state.yaw += (state.targetYaw - state.yaw) * Math.min(1, dt * 10);
+        state.pitch += (state.targetPitch - state.pitch) * Math.min(1, dt * 10);
+        state.dist += (state.targetDist - state.dist) * Math.min(1, dt * 8);
+
+        const horiz = Math.cos(state.pitch) * state.dist;
+        camera.position.set(
+          state.camTarget.x + Math.sin(state.yaw) * horiz,
+          state.camTarget.y + Math.sin(state.pitch) * state.dist,
+          state.camTarget.z + Math.cos(state.yaw) * horiz
+        );
+        camera.lookAt(state.camTarget);
+
+        // Selection box around active placed piece
+        const sel = getSelectedPlaced();
+        if (sel) {
+          if (!state.selectionBox) {
+            state.selectionBox = new THREE.BoxHelper(sel.group, PAL.charcoal);
+            scene.add(state.selectionBox);
+          } else {
+            state.selectionBox.setFromObject(sel.group);
+            state.selectionBox.visible = true;
+          }
+        } else if (state.selectionBox) {
+          state.selectionBox.visible = false;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // =========================================================================
+      // 15. EVENT LISTENERS & BOOTSTRAP
+      // =========================================================================
+      renderer.domElement.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+
+      renderer.domElement.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (state.dragging || state.selectedId) {
+          rotateSelectedY();
+        } else {
+          state.targetDist = Math.max(6.0, Math.min(20.0, state.targetDist + e.deltaY * 0.008));
+        }
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        state.keys[e.code] = true;
+        if (e.code === 'KeyR') rotateSelectedY();
+        if (e.code === 'KeyT') tiltSelectedZ();
+        if (e.code === 'Backspace' || e.code === 'Delete') returnSelectedToPile();
+      });
+      window.addEventListener('keyup', (e) => {
+        state.keys[e.code] = false;
+      });
+
+      ui.btnReturnShelter.addEventListener('click', () => {
+        sound.ensureInit();
+        state.pickupTarget = null;
+        state.walkGoal = new THREE.Vector3(0, 0, 1.4);
+        spawnTapRing(0, 1.4);
+      });
+
+      ui.btnWeather.addEventListener('click', () => {
+        sound.ensureInit();
+        state.weatherTimer = 0;
+        state.weatherIndex = (state.weatherIndex + 1) % WEATHERS.length;
+        updateWeatherUI();
+      });
+
+      ui.btnRotate.addEventListener('click', () => { sound.ensureInit(); rotateSelectedY(); });
+      ui.btnTilt.addEventListener('click', () => { sound.ensureInit(); tiltSelectedZ(); });
+      ui.btnTrash.addEventListener('click', () => { sound.ensureInit(); returnSelectedToPile(); });
+      ui.btnReset.addEventListener('click', () => { sound.ensureInit(); populateJunkyard(); });
+
+      ui.btnSound.addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        ui.soundIcon.innerHTML = sound.enabled
+          ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`
+          : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+        if (sound.enabled) sound.ensureInit();
+        sound.updateAmbient(WEATHERS[state.weatherIndex]);
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      window.onload = function () {
+        buildLandscape();
+        buildCharacter();
+        initWeatherFX();
+        populateJunkyard();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>

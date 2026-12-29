@@ -1,0 +1,26 @@
+{
+  "name": "Junkyard Shelter \u2014 Matte Gouache 3D Salvage World",
+  "short_name": "Junkyard Shelter",
+  "description": "Atmospheric matte-gouache Three.js world by Kai Kleinbard set among rolling hills, forest groves, and distant villages. Forage weathered scrap, assemble shelter against shifting weather, and listen to procedural Web Audio ambience.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EAE3D2",
+  "theme_color": "#EAE3D2",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}
